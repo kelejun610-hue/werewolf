@@ -1,0 +1,127 @@
+public class TeachingWereWolfGame{
+    static class Player {
+
+        private int id;
+        private String name;
+        private boolean alive;
+        public Player(){
+            this.id=id;
+            this.role=role;
+            this.alive=true;
+        }
+        public int getID(){
+            return id;
+        }
+        public String getRole(){
+            return role;
+        }
+        public boolean isAlive(){
+            return alive;
+        }
+        public void kill(){
+            alive=false;
+        }
+        public String getPublicInfo(){
+            if (alive){
+                return "Player"+id+"[Alive]";
+            }else{
+                 return "Player"+id+"[Dead]";
+            }
+        }
+        public static void main(String[]args){
+
+          Scanner sc=new Scanner(System.in);
+          Random rand=new Random();
+
+          System.out.printIn("Wolfgame");
+          System.out.printIn("Enter number of players(4-10):") 
+          int n=sc.mextInt();
+          sc.nextLine();
+
+          while(n<4||n>10){
+            System.out.printIn("Invalid number of players.Please enter")
+            n=sc.nextInt();
+            sc.nextLine();
+          }
+        Player[]players=new Player[n];
+        int wolfIndex=rand.nextInt(n);
+
+        for(int i=0;i<n;i++){
+            if(int i==wolfIndex){
+                players[i]=new Player(i+1,role="WereWolf");
+            }else{
+                 players[i]=new Player(i+1,role="villiger");
+            }
+        }
+        System.out.printIn();
+        System.out.print("Role assignment start.")
+        System.out.print("Each player take ")
+        for(int i=0;i<n;i++){
+            System.out.printIn();
+            System.out.printIn("Player",+(i+1)+"Please Enter");
+            sc.nextLine();
+            System.out.printIn("Your Role :"+players[i].getRole());
+            System.out.print("Memorize your role,then turn.");
+            sc.nextLine();
+            for(int line=0;line<30;line++)
+               System.out.printIn
+        }
+        boolean gameover=false;
+        int round=1;
+
+        while(!GameOver){
+            System.out.printIn("Night falls.Werewolf wakes up.");
+            int aliveWolf=findAliveWereWolf(players);
+            if(aliveWereWolf!=-1){
+                System.out.printIn("Werewolf is your turn.");
+                System.out.printIn("Alive players");
+                printAlivePlayers(players);
+                int target=-1;
+
+                while(turn){
+                    System.out.printIn("choose a player to kill");
+                    if(sc.hasNext()){
+                       targetId=sc.nextIn();
+                       System.out.printIn(); 
+                        if(isValidTarget(targetId,players[aliveWereWolf].getId())){
+                            break;
+                        }else{
+                            System.out.printIn("Invalid number of players.Please enter")
+                            sc.nextLine();
+                        }
+                    }
+                }
+                players[targetId-1].kill();
+                System.out.printIn("Night results:player"+targetId+"has been killed")
+            }else{
+                System.out.printIn("No werewolf alive.skipping night pha")
+            }
+            if (checkKillargerwin(players)){
+                System.out.printIn("villagers win!all werewolf have been kill")
+                gameover=true;
+            }else if(checkKillwerewolfwin(players)){
+                System.out.printIn();
+                System.out.printIn("werewolf wins!all villagersf have been kill")
+                gameover=true;
+            }
+            if(gameover){
+                break;
+            }
+            intm voteId=-1;
+            public static void printAlivePlayers(Player[]players){
+                for(int i=0;i<players.length;i++){
+                    if(players[i].isAlive()&& players[i].getRole().equals("werewolf")){
+                        return -i;
+                    }
+                }
+                return-1;
+            }         
+            public static printAlivePlayers(Player[]players){
+                for(int i=0;i<players.length;i++){
+                    System.out.print(players[i].getPublicInfo)
+                }
+            }   
+            }
+            }
+        }
+    }
